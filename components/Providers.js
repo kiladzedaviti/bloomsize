@@ -48,7 +48,7 @@ export default function Providers({ children }) {
       {children}
       <PlanPicker open={picking} onClose={closePicker} onPick={choosePlan} />
       <ProgramPicker open={progPicking} onClose={closePrograms} onPay={payProgram} />
-      <Checkout open={!!plan} planId={plan} programId={plan === "food" ? program : null} onClose={close} onDone={toast} />
+      <Checkout open={!!plan} planId={plan} programId={plan === "food" ? program : null} onClose={close} />
       {msg && <div className="toast" role="status" aria-live="polite"><Check /> {msg}</div>}
     </Ctx.Provider>
   );

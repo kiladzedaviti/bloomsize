@@ -4,7 +4,7 @@ import { createCheckout } from "../../../lib/flitt";
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3100").replace(/\/$/, "");
 const LIVE = !!process.env.FLITT_MERCHANT_ID && !!process.env.FLITT_SECRET_KEY;
 
-// The checkout modal asks once whether a real gateway is configured.
+// Health check: tells whether the Flitt keys are configured.
 export async function GET() {
   return Response.json({ live: LIVE });
 }
@@ -20,8 +20,11 @@ export async function POST(req) {
   const prog = plan.id === "food" ? PROGRAMS.find((p) => p.id === body.programId) : null;
   if (plan.id === "food" && !prog) return Response.json({ error: "bad_program" }, { status: 400 });
 
-  // No gateway keys → the site keeps its demo checkout.
-  if (!LIVE) return Response.json({ demo: true });
+  // No gateway keys: refuse rather than pretend the payment went through.
+  if (!LIVE) {
+    console.error("[flitt] FLITT_MERCHANT_ID / FLITT_SECRET_KEY are not set");
+    return Response.json({ error: "gateway_unavailable" }, { status: 503 });
+  }
 
   const orderId = `bz-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   try {
@@ -30,7 +33,7 @@ export async function POST(req) {
       secret: process.env.FLITT_SECRET_KEY,
       orderId,
       // tetri: Flitt takes the amount as an integer in the currency's minor unit
-      amount: Math.round(plan.first * 100),
+      amount: Math.round(plan.price * 100),
       currency: "GEL",
       desc: `Bloomsize — ${plan.name}${prog ? ` / ${prog.name}` : ""}`,
       email,

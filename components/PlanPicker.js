@@ -31,7 +31,7 @@ export default function PlanPicker({ open, onClose, onPick }) {
         <button className="m-close" aria-label="დახურვა" onClick={onClose}><Close /></button>
         <div className="picker-head">
           <h3>აირჩიე შენი პაკეტი</h3>
-          <p>პირველი თვე ნახევარ ფასად. გააუქმე ნებისმიერ დროს.</p>
+          <p>ერთჯერადი გადახდა, ავტომატური ჩამოჭრის გარეშე.</p>
         </div>
         <div className="picker-grid">
           {PLANS.map((p) => (
