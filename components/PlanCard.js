@@ -31,8 +31,8 @@ export default function PlanCard({ plan: p, onSelect }) {
         <span className="num" data-bz-key={k("price")}>{`${p.price}₾`}</span>
         <small data-bz-key={k("per")}>/ თვეში</small>
       </div>
-      {discounted && (
-        <p className="plan-first"><span data-bz-key={k("firstLabel")}>პირველი თვე: </span><span data-bz-key={k("first")}>{`${p.first}₾`}</span></p>
+      {(discounted || p.note) && (
+        <p className="plan-first"><span data-bz-key={k("firstLabel")}>{discounted ? "პირველი თვე: " : "ადგილების რაოდენობა: "}</span><span data-bz-key={k("first")}>{discounted ? `${p.first}₾` : "შეზღუდულია"}</span></p>
       )}
       {p.features.length > 0 && (
         <ul className="ticks ticks-full">
